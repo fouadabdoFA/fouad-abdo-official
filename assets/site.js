@@ -112,3 +112,19 @@ if(lb&&document.getElementById('intro')){
   };
 }
 })();
+/* ---------- visitor analytics + counter (GoatCounter) ---------- */
+(function(){
+var GC='https://fouadabdo.goatcounter.com';
+var sc=document.createElement('script');sc.async=true;sc.src='//gc.zgo.at/count.js';sc.setAttribute('data-goatcounter',GC+'/count');document.head.appendChild(sc);
+if(!document.getElementById('intro'))return;
+var ft=document.querySelector('footer');if(!ft)return;
+var st=document.createElement('style');st.textContent='.visits[hidden]{display:none}.visits{margin:30px auto 0;width:max-content;max-width:100%;display:flex;align-items:center;gap:12px;padding:10px 22px;border:1px solid #e6b65c3d;border-radius:99px;background:linear-gradient(160deg,#ffffff0d,#ffffff03)}.visits b{font:800 22px Montserrat,sans-serif;color:#E6B65C;letter-spacing:1px;direction:ltr;min-width:2ch;text-align:center}.visits span{font:700 12px Cairo,sans-serif;color:#9aa1ad}.visits i{width:8px;height:8px;border-radius:50%;background:#19B8C9;box-shadow:0 0 10px #19B8C9}';document.head.appendChild(st);
+var box=document.createElement('div');box.className='visits';box.hidden=true;box.innerHTML='<i></i><b id="visitN">0</b><span id="visitL">زيارة للموقع</span>';
+ft.parentNode.insertBefore(box,ft);
+fetch(GC+'/counter/TOTAL.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var n=String(d.count||'0').replace(/\s/g,'');
+  document.getElementById('visitN').textContent=Number(n).toLocaleString('en-US');box.hidden=false;
+}).catch(function(){});
+var lb2=document.getElementById('lang');
+if(lb2)lb2.addEventListener('click',function(){var en=document.documentElement.lang==='en';document.getElementById('visitL').textContent=en?'site visits':'زيارة للموقع'});
+})();
