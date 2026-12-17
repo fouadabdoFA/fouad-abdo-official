@@ -58,20 +58,27 @@ if(grid){
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})};
   function render(){
     var q=norm(state.q);
-    var list=items.filter(function(v){
+    var plain=!state.q&&state.type==='all';
+    var list=items.filter(function(v,i){
+      if(plain&&i===0&&items.length>1)return false;
       if(state.type!=='all'&&(v.types||[]).indexOf(state.type)<0)return false;
       if(!q)return true;
       return norm(v.title+' '+(v.summary||'')+' '+(v.keywords||'')).indexOf(q)>=0;
     });
+    var cnt=document.getElementById('count');if(cnt)cnt.textContent=items.length+' '+(document.documentElement.lang==='en'?'items':'عنصر');
     if(!list.length){grid.innerHTML='<div class="empty">مفيش نتايج، جرّب كلمة تانية.</div>';return}
     grid.innerHTML=list.map(function(v){
-      var th=v.yt?'<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg">':'<span class="ph">FOUAD ABDO</span>';
+      var th=v.yt?'<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg">':(v.thumb?'<img loading="lazy" alt="" src="'+root+esc(v.thumb)+'">':'<span class="ph">FOUAD ABDO</span>');
       var bd=(v.types||[]).map(function(t){return '<span class="badge'+(t==='skill'?' g':'')+'">'+(LABEL[t]||t)+'</span>'}).join('');
       return '<a class="vcard" href="'+root+'v/'+esc(v.slug)+'/"><div class="thumb">'+th+'</div><div class="vbody"><h3>'+esc(v.title)+'</h3><div class="badges">'+bd+'</div></div></a>';
     }).join('');
   }
   fetch(root+'data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-    items=(d.videos||[]).slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+    items=(d.videos||[]).slice();
+    var f=document.getElementById('featured');
+    if(f&&items.length){var v=items[0];
+      var th=v.yt?'<img alt="" src="https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg">':(v.thumb?'<img alt="" src="'+root+esc(v.thumb)+'">':'<span class="ph">FOUAD ABDO</span>');
+      f.innerHTML='<a class="feat" href="'+root+'v/'+esc(v.slug)+'/"><div class="thumb">'+th+'</div><div class="feat-b"><span class="tag">NEW</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.summary||'')+'</p><span class="go">افتح الصفحة ←</span></div></a>';}
     render();
   }).catch(function(){grid.innerHTML='<div class="empty">تعذّر تحميل المحتوى.</div>'});
   document.getElementById('q').addEventListener('input',function(){state.q=this.value;render()});
@@ -85,13 +92,13 @@ if(grid){
 
 /* ---------- home: language toggle ---------- */
 var lb=document.getElementById('lang');
-if(lb&&document.getElementById('tagline')){
+if(lb&&document.getElementById('intro')){
   var en=false;
   var S={
-    tagline:['اكتشف، جرّب، وشارك','Discover. Experiment. Share.'],
-    intro:['مساحة لاكتشاف تجارب الذكاء الاصطناعي، وأسرار التكنولوجيا، وأفكار جديدة تتحول إلى ألعاب وتطبيقات.','Exploring AI experiments, technology discoveries, and fresh ideas turned into games and apps.'],
-    socialTitle:['تابعني على منصات التواصل','FIND ME ON SOCIAL MEDIA'],
-    hubTitle:['كل اللي اتكلمت عنه في الفيديوهات','EVERYTHING FROM THE VIDEOS'],
+    intro:['تجارب الذكاء الاصطناعي، وأسرار التكنولوجيا، وكل الأدوات والبرومبتات والمهارات اللي بتتكلم عنها الفيديوهات.','AI experiments, tech secrets, and every tool, prompt and skill from the videos.'],
+    latestTitle:['أحدث محتوى','Latest'],n_lib:['المحتوى','Content'],n_soc:['تابعني','Follow'],
+    socialTitle:['تابعني على المنصات','FOLLOW ME'],
+    hubTitle:['كل المحتوى','ALL CONTENT'],
     c_all:['الكل','All'],c_skill:['مهارات','Skills'],c_prompt:['برومبتات','Prompts'],c_tool:['أدوات','Tools'],
     youtubeText:['الفيديوهات والتجارب','Videos and experiments'],instagramText:['كواليس ولحظات','Behind the scenes'],tiktokText:['لقطات سريعة','Quick clips'],facebookText:['تابع الجديد','Latest updates'],
     contactText:['للتواصل والاستفسارات','CONTACT & INQUIRIES']
