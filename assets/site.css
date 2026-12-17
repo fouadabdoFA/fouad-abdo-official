@@ -1,0 +1,85 @@
+:root{--bg:#111318;--cyan:#19B8C9;--gold:#E6B65C;--ivory:#F1F0EB;--muted:#a8adb7;--line:rgba(241,240,235,.1);--card:linear-gradient(145deg,#ffffff0e,#ffffff05)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(25,184,201,.12),transparent 42%),var(--bg);color:var(--ivory);font-family:'Cairo',sans-serif;padding:20px 14px 28px}
+main{width:min(100%,760px);margin:auto}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lang,.back{border:1px solid var(--line);background:#ffffff09;color:var(--ivory);padding:8px 14px;border-radius:99px;font:700 13px Cairo,sans-serif;cursor:pointer;text-decoration:none}
+.back:hover,.lang:hover{border-color:#19b8c988}
+.banner{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #19b8c944;box-shadow:0 12px 45px #0008;margin:14px auto 0}
+.profile{display:flex;align-items:center;justify-content:center;margin:-38px auto 0;position:relative}
+.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);outline:2px solid var(--cyan);box-shadow:0 0 25px #19b8c966}
+.hero{text-align:center;padding:16px 12px 22px}
+.eyebrow{color:var(--cyan);font:700 10px Montserrat;letter-spacing:3px;margin:8px 0}
+.name{font:800 clamp(27px,6vw,38px) Montserrat;letter-spacing:1px;margin:0;direction:ltr}
+.arabic{font-size:19px;font-weight:700;color:var(--gold);margin:5px 0 10px}
+.tagline{font-size:17px;font-weight:700;margin:0 0 8px}
+.intro{color:var(--muted);font-size:13px;line-height:2;max-width:520px;margin:auto}
+.section-title{display:flex;align-items:center;gap:12px;margin:22px 2px 13px;color:var(--gold);font-size:13px;font-weight:700}
+.section-title:before,.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+/* social */
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.social{min-height:82px;border:1px solid var(--line);border-radius:17px;background:var(--card);display:flex;align-items:center;gap:12px;padding:14px;color:var(--ivory);text-decoration:none;transition:.2s}
+.social:hover{border-color:#19b8c988;transform:translateY(-2px)}
+.social img{width:44px;height:44px;object-fit:contain;border-radius:12px;background:#fff;padding:3px}
+.social .tiktok{background:#050505}
+.social strong{display:block;font-size:14px}
+.social small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.arrow{margin-inline-start:auto;color:var(--cyan);font-size:18px}
+/* search + chips */
+.search{width:100%;border:1px solid var(--line);background:#ffffff09;color:var(--ivory);border-radius:14px;padding:12px 16px;font:600 14px Cairo,sans-serif;outline:none;transition:.2s}
+.search::placeholder{color:#7d838e}
+.search:focus{border-color:#19b8c9aa;box-shadow:0 0 0 3px #19b8c922}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{border:1px solid var(--line);background:#ffffff09;color:var(--muted);border-radius:99px;padding:7px 14px;font:700 12px Cairo,sans-serif;cursor:pointer;transition:.2s}
+.chip:hover{border-color:#19b8c988;color:var(--ivory)}
+.chip.on{background:linear-gradient(135deg,var(--cyan),#0f8f9e);border-color:transparent;color:#06151a}
+/* video grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.vcard{display:block;border:1px solid var(--line);border-radius:17px;background:var(--card);overflow:hidden;text-decoration:none;transition:.2s}
+.vcard:hover{border-color:#19b8c988;transform:translateY(-2px)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0d2a30,#1a1d24 55%,#2a2315);display:grid;place-items:center;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .ph{font:800 11px Montserrat;letter-spacing:3px;color:#19b8c999}
+.vbody{padding:11px 13px 13px}
+.vbody h3{margin:0 0 7px;font-size:13.5px;line-height:1.7;font-weight:700}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font:700 10px Cairo,sans-serif;border-radius:99px;padding:3px 9px;border:1px solid #19b8c966;color:var(--cyan);background:#19b8c91a}
+.badge.g{border-color:#e6b65c66;color:var(--gold);background:#e6b65c14}
+.empty{color:var(--muted);text-align:center;font-size:13px;padding:30px 0;grid-column:1/-1}
+/* video page */
+.page-title{font-size:clamp(21px,4.6vw,28px);line-height:1.6;margin:18px 0 6px;font-weight:800}
+.meta{color:var(--muted);font-size:12px;margin:0 0 14px}
+.summary{color:var(--muted);font-size:13.5px;line-height:2;margin:0 0 16px}
+.embed{position:relative;aspect-ratio:16/9;border-radius:17px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 45px #0008;background:#000;margin:6px 0 4px}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.block{border:1px solid var(--line);border-radius:17px;background:var(--card);padding:16px;margin-top:14px}
+.block h2{margin:0 0 6px;font-size:16px;line-height:1.7}
+.block .desc{color:var(--muted);font-size:12.5px;line-height:2;margin:0 0 12px}
+.block ol,.block ul{margin:0 0 10px;padding-inline-start:22px;color:var(--ivory);font-size:13px;line-height:2.1}
+/* prompt card: cyan label bar + gold copy button */
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#19b8c91f;border:1px solid #19b8c955;border-radius:12px 12px 0 0;padding:8px 12px}
+.pbar span{color:var(--cyan);font:700 12px Cairo,sans-serif}
+.copy{border:0;border-radius:99px;background:var(--gold);color:#111318;font:800 12px Cairo,sans-serif;padding:6px 16px;cursor:pointer;transition:.2s}
+.copy:hover{transform:translateY(-1px);box-shadow:0 6px 18px #e6b65c44}
+.copy.done{background:var(--cyan)}
+.pbody{margin:0;border:1px solid #19b8c933;border-top:0;border-radius:0 0 12px 12px;background:#0c0f13;padding:14px;white-space:pre-wrap;word-break:break-word;font:500 13px/2 Cairo,sans-serif;color:var(--ivory);direction:auto;text-align:start}
+/* download / tool */
+.dl-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.dl-ico{width:44px;height:44px;flex:none;border-radius:12px;background:#0c0f13;border:1px solid #19b8c966;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 18px #19b8c92e}
+.dl-ico svg{width:22px;height:22px}
+.dl-head strong{display:block;font-size:14px}
+.dl-head small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.dl-head small span{display:inline-block;direction:ltr;font-family:Montserrat;letter-spacing:.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#0f8f9e);color:#06151a;font:800 14px Cairo,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 24px #19b8c935;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #19b8c955}
+.btn svg{width:18px;height:18px}
+.note{margin-top:12px;color:var(--muted);font-size:11px;line-height:2;text-align:center}
+.linkrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;text-decoration:none;margin-top:8px;background:#ffffff06;transition:.2s}
+.linkrow:hover{border-color:#19b8c988}
+.linkrow span{font-size:13px;font-weight:600}
+.contact{margin-top:22px;padding:17px;border:1px solid #e6b65c38;border-radius:17px;background:#e6b65c0b;text-align:center}
+.contact p{margin:0 0 7px;color:var(--muted);font-size:11px}
+.contact a{color:var(--cyan);font:600 13px Montserrat;text-decoration:none;direction:ltr;display:inline-block}
+footer{text-align:center;color:#777e89;font:500 9px Montserrat;letter-spacing:2px;margin-top:25px}
+@media(max-width:480px){body{padding:12px 10px 24px}.banner{border-radius:14px}.profile{margin-top:-28px}.avatar{width:88px;height:88px}.links{grid-template-columns:1fr}.hero{padding-top:12px}.grid{grid-template-columns:1fr}}
