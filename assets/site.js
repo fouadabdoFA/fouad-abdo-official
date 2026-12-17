@@ -67,10 +67,10 @@ if(grid){
     grid.innerHTML=list.map(function(v){
       var th=v.yt?'<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+esc(v.yt)+'/hqdefault.jpg">':'<span class="ph">FOUAD ABDO</span>';
       var bd=(v.types||[]).map(function(t){return '<span class="badge'+(t==='skill'?' g':'')+'">'+(LABEL[t]||t)+'</span>'}).join('');
-      return '<a class="vcard" href="v/'+esc(v.slug)+'/"><div class="thumb">'+th+'</div><div class="vbody"><h3>'+esc(v.title)+'</h3><div class="badges">'+bd+'</div></div></a>';
+      return '<a class="vcard" href="'+root+'v/'+esc(v.slug)+'/"><div class="thumb">'+th+'</div><div class="vbody"><h3>'+esc(v.title)+'</h3><div class="badges">'+bd+'</div></div></a>';
     }).join('');
   }
-  fetch('data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  fetch(root+'data.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     items=(d.videos||[]).slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
     render();
   }).catch(function(){grid.innerHTML='<div class="empty">تعذّر تحميل المحتوى.</div>'});
